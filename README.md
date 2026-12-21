@@ -14,3 +14,7 @@ Imparare le basi della gestione delle identita' con Microsoft Entra ID.
 ## Cosa ho imparato
 - Differenza tra utenti e gruppi
 - Perche' i gruppi semplificano i permessi
+## Prossimi passi
+- Esercizio 2: attivare l'MFA
+- Esercizio 3: analizzare i sign-in logs
+- Esercizio 4: creare una regola di Conditional Access

@@ -33,7 +33,7 @@ che richiede qualcosa che si sa (password) e qualcosa che si possiede (telefono)
 5.  Controllo del metodo registrato nella pagina Security info
 6.  Verifica del passaggio MFA nei log di accesso
 
-### Screeshot
+### Screenshot
 ! [ Security defaults attive ] ( screenshot/ -security- defaults-enabled.png ) 
 ! [ Richiesta registrazione MFA ] ( screenshot/42.png )
 ! [ Metodo MFA registrato ] (screenshots/43.png)

@@ -54,4 +54,19 @@ che richiede qualcosa che si sa (password) e qualcosa che si possiede (telefono)
 ### Nota di sicurezza
 Il QR code di registrazione non e' stato pubblicato.
 
+## Esercizio 3: analisi dei sign-in logs
+
+### Obiettivo
+Leggere i log di accesso per distinguere accessi riusciti, falliti e interrotti.
+
+### Eventi analizzati
+- **Password errata (Laura Verdi)**: 2 tentativi in 7 secondi, codice 50126
+- **Accessi riusciti (Mario Rossi)**: codice 0, con MFA completata
+- **Accesso interrotto (Mario Rossi): codice 50140
+
+### Cosa ho imparato
+- Lo Stato e il Codice errore indicano subito cosa e' successo.
+- Piu' fallimenti ravvicinati sullo stesso utente sono un indicatore di possibile attacco.
+- In questo lab tutti gli eventi arrivano dallo stesso IP perche' li ho generati io.
+
 

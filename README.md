@@ -69,4 +69,43 @@ Leggere i log di accesso per distinguere accessi riusciti, falliti e interrotti.
 - Piu' fallimenti ravvicinati sullo stesso utente sono un indicatore di possibile attacco.
 - In questo lab tutti gli eventi arrivano dallo stesso IP perche' li ho generati io.
 
+## Esercizio 4: Conditional Access (progettazione teorica)
+
+### Nota
+Non ho potuto attivare questa regola nel mio lab: il tenant e' stato creato con un account Microsoft personala e la prova gratuita in Entra ID P2 non era disponibile (errore 100014, "consumer users without business presence"). Ho quindi documentato la regola come progetto teorico, senxa screenshot di configurazione.
+### Cos'e' il Conditional Access
+Un motore di regole "se... allora..." che decide se concedere, bloccare o condizionare un accesso in base a utente, app, posizione, dispositivo e rischio. Richiede licenze Entra ID P1 o P2.
+
+### Regola progettata
+- **Nome**: LAB - MFA per Team-Vendite
+- **Utenti inclusi**: gruppo Team-Vendite
+- **Utenti Esclusi**: account amministratore (per non bloccare l'accesso)
+- **Risorse**: tutte le risorse
+- **Controllo di concessione**: richiedi autenticazione a piu' fattori
+- **Stato iniziale**: solo report (report-only)
+
+### Piano di test
+1. Attivare la regola in report-only
+2. Accedere con un utente del gruppo e controllare nei sign-in logs la scheda "Accesso Condizionale"
+3. Passare a "Attivato" solo dopo aver verificato l'impatto
+4. Provare con un utente senza MFA registrata, che dovrebbe essere obbligato a registrarla
+
+### Rischi e buone pratiche
+- Escludere sempre gli account di emergenza (break-glass) per non restare fuori dal tenant
+- Usare report-only prima di imporre una regola
+- Non usare insieme Security Defaults e Conditional Access
+
+### Security Defaults e Conditional Acceess: differenze
+| | Security Defaults | Conditional Access
+|---|---|---|
+| Licenza | Free | P1 o P2 |
+| Flessibilita' | Regole fisse | Regole personalizzare |
+| Eccezioni | No | Si (utenti, gruppi, app) |
+| Report-only | No | Si |
+
+### Cosa ho imparato
+- Quando le regole fisse non bastano, serve il Conditional Access.
+- Una regola va prima simulata, poi applicata.
+- La progettazione conta quanto la configurazione.
+
 
